@@ -1,0 +1,113 @@
+
+--------------------------------
+The basics
+--------------------------------
+
+load_datafile: loads Solo data file
+load_settings: loads Solo settings file
+
+available_dates: Returns the dates for which data for a given
+                 rat/task combination are available on the current
+                 computer  
+
+parse_filename:  Given a filename in standard convention, breaks it
+                 down into directory, ratname, task, date, and
+                 extension.
+get_files:      Finds all datafiles in the date range specified for given
+                 rat and returns the dates of these files
+
+get_fields:     Gets specified fields from a datafile for the date range
+                provided. Each parameter will be assigned as a separate
+                variable in the user's namespace and data across days
+                will be contained in a single variable per param.
+
+get_method_fieldnames: Returns the fieldnames associated with a method (e.g. ChordSection, VpdsSection) (needs a "saved" struct)
+
+rat_task_table: Master table with rat names, tasks, dates for different
+                training epochs. Used by all analysis scripts to lookup
+                rat-related info (e.g. task)
+
+shraddha_runner:Sandbox file to run scripts in
+
+--------------------------------
+Looking at data from a single session
+--------------------------------
+sessionsummary: Runs a number of tests for the specified date and plots graphs 
+                for various performance/session metrics
+
+session_view:   What sessionsummary calls to do the gruntwork
+
+view_automation_progress: Shows value of last_change counter, a counter used in
+                session automation, as a function of trial #. Good for troubleshooting
+                problems with session automation.
+
+psychometric_curve: Generates psychometric curve using matlab's glmfit. 
+
+triallen_influence: Plots probability of side choice as function of trial length.
+                Used to check if rats are making decisions based on durations other
+                than auditory cues
+
+Scripts computing specific metrics:
+    lprob.m
+    hit_rates.m
+    timeout_count.m
+
+--------------------------------
+Looking at data across a range of dates
+--------------------------------
+
+triallen_influence_run & triallen_influence_global:
+                Looks at side choice as fn trial length for many rats
+                and across specified date range
+
+save_logdiffinfo:   Buffers params used in analysis of sharpening stage
+                    from all sharpening files for given rat. Uses rat_task_table
+                to get its dates
+
+logdiff_hitrate: Shows performance of rat at various sharpening levels 
+                in chunks of weekly progress
+
+save_psychinfo:     Buffers params used in analysis of psychometric sessions
+                from all psych sessions for given rat. Uses rat_task_table
+                to get its dates
+
+loadpsychinfo:  Shows psych curve, raw hit rates and behaviour of bias & 
+                Weber ratio for psych sessions.
+
+events_summary: Computes duration of trial epochs (not training epochs) across sessions
+                (e.g. average duration of wait_for_apoke across days)
+
+surgery_effect: Compares a host of performance metrics from two date ranges: before-surgery 
+                and after-surgery. This is the script to use to check whether there is a sig
+                difference in a metric of interest as a result of surgery/lesion.
+
+
+--------------------------------
+Event analysis
+--------------------------------
+Tools in Analysis/
+parse_trials: Gets start/end times for all states and poke events on trial-by-trial basis
+get_state_name: Resolves an array of state numbers into state descriptions (dead_time, wait_for_apoke, etc.,)
+get_trial_events: Given a saved_history vector, returns the events and
+  state name-to-number mappings for a single trial
+
+Tools for analysis in: Analysis/Event_Analysis/
+
+General
+--------
+ get_pokes_rel_timepoint: Get left/center/right/all pokes before or after a fixed time (e.g. 23.432)
+ get_pokes_fancy: Same thing as get_pokes_rel_timepoints but allows filtering by multiple conditions and conjunction or disjunction of these conditions
+ get_correct_side: Gets correct sides for each trial in binary array (1=left, 0=right)
+ multiple_timeouts: Gets trials with specified ranges of timeouts
+
+A little fancier but still general:
+-----------------------------------
+ apoke_during_timeout: Gets trials where left or right poke occurred during timeout
+ correct_poke_during_timeout: Gets trials where animal timed out and then make correct left or right poke
+ timeout_aggregator: Returns sum of all timeouts associated with each sound event (e.g. as defined in timeout_distribution_dual)
+
+Protocol-specific; may be copied and modified for other protocols:
+------------------------------------------------------------------
+parse_sound_evs_dual: Gets start/end times for all sounds where timeout may occur (e.g. pre_sound, cue, pre_go)
+timeout_distribution_dual: Counts timeouts occurring in all "sound events" as defined by parse_sound_evs_dual
+
